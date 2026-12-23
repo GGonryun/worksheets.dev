@@ -12,6 +12,7 @@ import { SessionProvider } from 'next-auth/react';
 import { DefaultSeo } from 'next-seo';
 import React from 'react';
 
+import { DowntimeBanner } from '../components/downtime-banner';
 import { defaultSeo } from '../util/seo';
 
 const MyApp: AppType = ({
@@ -35,6 +36,7 @@ const MyApp: AppType = ({
         <SessionProvider session={session} refetchOnWindowFocus={false}>
           <DynamicInitializeSessionReplay />
           <SnackbarContextProvider>
+            <DowntimeBanner />
             <main>{getLayout(<Component {...pageProps} />)}</main>
           </SnackbarContextProvider>
         </SessionProvider>
